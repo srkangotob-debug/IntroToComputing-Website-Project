@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<!-- Root HTML element declaring English ("en") as the page's primary language for search engines, screen readers, and translation tools. -->
+<html lang="en">
+
+<head>
+    <!-- 1. Character Encoding -->
+    <meta charset="UTF-8">
+    <!-- 2. Responsive Viewport -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 3. Page Metadata -->
+    <meta name="description"
+        content="Selfora Hub System - Personal productivity tracker, daily habits, and learning community dashboard.">
+    <meta name="keywords" content="Selfora Hub System, Productivity, Study Tracker, Daily Habits, Learning Community">
+    <meta name="author" content="RyAn">
+    <!-- 4. Browser Tab Title -->
+    <title>Selfora Hub System</title>
+    <!-- 5. Favicon & External Stylesheet -->
+    <link rel="icon" type="image/png" href="image/logo.png">
+    <link rel="stylesheet" href="css/style.css">
+    <!-- 6. Internal Scroll & Anchor Offset Rules -->
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+        }
+
+        section[id],
+        article[id] {
+            scroll-margin-top: 76px;
+        }
+    </style>
+    <!-- 7. Head JavaScript -->
+    <script>
+        document.documentElement.classList.add("js-enabled");
+    </script>
+</head>
+
+<body>
+    <!-- =======================================================================
+         SECTION 1: TOPBAR NAVIGATION (CSS Section 1)
+         ======================================================================= -->
+    <header class="topbar">
+        <!-- TOP ROW / MAIN DESKTOP HEADER CONTAINER -->
+        <div class="topbar-main">
+            <!-- 1A. Left Section: Mobile Menu Button, Logo & Tagline -->
+            <div class="topbar-left">
+                <button class="mobile-menu-btn" id="menuBtn" onclick="myFunction()">☰</button>
+                <div class="brand-logo">
+                    <img src="image/logo.png" alt="Selfora Logo" class="logo-image">
+                </div>
+                <div class="brand-info">
+                    <h1 class="brand-title">Selfora System</h1>
+                    <p class="brand-tagline"><em>We Fix|Learn|Grow Together</em></p>
+                </div>
+            </div>
+
+            <!-- 1B. Desktop Global Search Bar -->
+            <div class="topbar-search">
+                <div class="search-box">
+                    <span class="search-icon">
+                        <img src="image/search.gif" alt="Search Icon" class="search-icon-image">
+                    </span>
+                    <input type="text" placeholder="Discover More People,...">
+                </div>
+            </div>
+
+            <!-- 1C. Desktop Center Navigation Tabs -->
+            <nav class="topbar-nav-bar desktop-nav">
+                <a href="#home" class="nav-tab" title="Home">
+                    <img src="image/home.gif" alt="Home Icon" class="nav-icon">
+                </a>
+                <a href="#learning-hub" class="nav-tab" title="Learning Hub">
+                    <img src="image/learn.gif" alt="Learn Icon" class="nav-icon">
+                </a>
+                <a href="#daily-tracker" class="nav-tab" title="Daily Tracker">
+                    <img src="image/checklist.gif" alt="Daily Tracker Icon" class="nav-icon">
+                </a>
+                <a href="#community" class="nav-tab" title="Community">
+                    <img src="image/community.gif" alt="Community Icon" class="nav-icon">
+                </a>
+            </nav>
+
+            <!-- 1D. Right Utilities & Profile-->
+            <div class="topbar-right">
+                <button class="icon-btn" title="Messages">
+                    <img src="image/ccomment.png" alt="Messages Icon">
+                </button>
+                <button class="icon-btn notification-badge" title="Notifications">
+                    <img src="image/nnotification.png" alt="Notifications Icon">
+                </button>
+                <button class="user-avatar-btn" title="Profile">
+                    <img src="image/ryan.jpg" alt="Profile Icon">
+                </button>
+            </div>
+        </div>
+
+        <!-- MOBILE SECOND ROW (DUAL-ROW TABS) -->
+        <nav class="topbar-nav-bar mobile-nav">
+            <a href="#home" class="nav-tab" title="Home">
+                <img src="image/home.gif" alt="Home Icon" class="nav-icon">
+            </a>
+            <a href="#learning-hub" class="nav-tab" title="Learning Hub">
+                <img src="image/learn.gif" alt="Learn Icon" class="nav-icon">
+            </a>
+            <a href="#daily-tracker" class="nav-tab" title="Daily Tracker">
+                <img src="image/checklist.gif" alt="Daily Tracker Icon" class="nav-icon">
+            </a>
+            <a href="#community" class="nav-tab" title="Community">
+                <img src="image/community.gif" alt="Community Icon" class="nav-icon">
+            </a>
+        </nav>
+    </header>
+
+    <!-- =======================================================================
+         SECTION 2: MULTI-COLUMN DASHBOARD GRID (CSS Section 2)
+         ======================================================================= -->
+    <div class="app-container">
+
+        <!-- SECTION 3: LEFT SIDEBAR NAVIGATION (CSS Section 3) -->
+        <aside class="sidebar-left" id="mobileNav">
+            <h2 class="sidebar-heading">Navigation Menu</h2>
+            <nav class="menu-group">
+                <a href="#tasks" class="menu-item"><span class="icon"><img src="image/ttask.png"
+                            alt="Tasks Icon"></span>Tasks</a>
+                <a href="#planner" class="menu-item"><span class="icon"><img src="image/planner.png"
+                            alt="Planner Icon"></span>Planner</a>
+                <a href="#study-room" class="menu-item"><span class="icon"><img src="image/table.png"
+                            alt="Study Room Icon"></span>Study Room</a>
+                <a href="#library" class="menu-item"><span class="icon"><img src="image/llibrary.png"
+                            alt="Library Icon"></span>Library</a>
+                <a href="#progress" class="menu-item"><span class="icon"><img src="image/stats.png"
+                            alt="Progress Icon"></span>Progress</a>
+                <a href="#settings" class="menu-item"><span class="icon"><img src="image/ssettings.png"
+                            alt="Settings Icon"></span>Settings</a>
+            </nav>
+        </aside>
+
+        <!-- SECTION 4: CENTER MAIN FEED (CSS Section 4) -->
+        <main class="feed-container">
+            <!-- 4A. Welcoming Header Banner -->
+            <section class="card welcome-banner-card" id="home">
+                <div class="welcome-banner-wrapper">
+                    <div class="welcome-figure-box">
+                        <img src="image/greetings.gif" alt="Welcome Figure" class="welcome-figure-img">
+                    </div>
+                    <div class="welcome-text-group">
+                        <h2 class="welcome-title">Welcome back, RyAn!</h2>
+                        <p class="welcome-subtitle">I'm so grateful and proud seeing you try every single day!</p>
+                    </div>
+                </div>
+
+                <div class="post-actions">
+                    <button class="action-btn">
+                        <img src="image/post.gif" alt="Post Icon" width="20" height="20"> Create Post
+                    </button>
+                    <button class="action-btn">
+                        <img src="image/gallery.gif" alt="Photo Icon" width="20" height="20"> Add Photo/Video
+                    </button>
+                    <button class="action-btn">
+                        <img src="image/resource.gif" alt="Resources Icon" width="20" height="20"> Share Resource
+                    </button>
+                </div>
+            </section>
+
+            <!-- 4B. Streak Champions / Consistency Elite -->
+            <section class="consistency-elite-container">
+                <h2 class="consistency-title">Streak Challengers</h2>
+                <div class="consistency-grid">
+                    <div class="elite-card gold">
+                        <div class="elite-header">
+                            <div class="elite-avatar-wrapper">
+                                <img src="image/ryan.jpg" alt="Ryan Icon" class="elite-avatar-img">
+                                <span class="badge-icon">[icn]</span>
+                            </div>
+                            <div class="elite-title-group">
+                                <span class="elite-rank">Consistency Grandmaster</span>
+                                <strong class="elite-name">RyAn</strong>
+                            </div>
+                        </div>
+                        <div class="elite-body">
+                            <div class="elite-stats">
+                                <div class="stat-item">
+                                    <small>[icn] Record Streak:</small>
+                                    <strong>110 Days</strong>
+                                </div>
+                                <div class="stat-item">
+                                    <small>[icn] Total Days Active:</small>
+                                    <strong>245/260 (94%)</strong>
+                                </div>
+                            </div>
+                            <div class="progress-ring gold-ring">
+                                <span>94%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="elite-card blue">
+                        <div class="elite-header">
+                            <div class="elite-avatar-wrapper">
+                                <img src="image/user2.jpg" alt="User Icon" class="elite-avatar-img">
+                                <span class="badge-icon">[icn]</span>
+                            </div>
+                            <div class="elite-title-group">
+                                <span class="elite-rank">Habit Titan</span>
+                                <strong class="elite-name">Mr. Nobody</strong>
+                            </div>
+                        </div>
+                        <div class="elite-body">
+                            <div class="elite-stats">
+                                <div class="stat-item">
+                                    <small>[icn] Current Streak:</small>
+                                    <strong>75 Days <small>(High: 90)</small></strong>
+                                </div>
+                                <div class="stat-item">
+                                    <small>[icn] Total Days Active:</small>
+                                    <strong>180/200 (90%)</strong>
+                                </div>
+                            </div>
+                            <div class="progress-ring blue-ring">
+                                <span>90%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="elite-card bronze">
+                        <div class="elite-header">
+                            <div class="elite-avatar-wrapper">
+                                <img src="image/user3.jpg" alt="User Icon" class="elite-avatar-img">
+                                <span class="badge-icon">[icn]</span>
+                            </div>
+                            <div class="elite-title-group">
+                                <span class="elite-rank">Persistence Pillar</span>
+                                <strong class="elite-name">Nulvyr Void</strong>
+                            </div>
+                        </div>
+                        <div class="elite-body">
+                            <div class="elite-stats">
+                                <div class="stat-item">
+                                    <small>[icn] Current Streak:</small>
+                                    <strong>48 Days <small>(High: 55)</small></strong>
+                                </div>
+                                <div class="stat-item">
+                                    <small>[icn] Total Days Active:</small>
+                                    <strong>135/150 (90%)</strong>
+                                </div>
+                            </div>
+                            <div class="progress-ring bronze-ring">
+                                <span>90%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4C. First-Time User Onboarding Video Guide & Experience Form -->
+            <section class="card onboarding-hub-card" id="learning-hub">
+                <div class="onboarding-header">
+                    <span class="onboarding-badge">NEW USER GUIDE</span>
+                    <h2 class="welcome-title">Welcome to Selfora: Complete App Walkthrough</h2>
+                    <p class="welcome-subtitle">New here? Watch our quick tour below to master your daily habits, goals,
+                        and study streaks.</p>
+                </div>
+
+                <!-- Dual Video Grid: Local MP4 Quick Tour + Embedded Iframe Guide -->
+                <div class="onboarding-videos-grid">
+                    <!-- 1. Local MP4 Video -->
+                    <div class="video-module">
+                        <div class="video-module-label">
+                            <strong>Part 1: 60-Second Dashboard Tour</strong>
+                            <span>Local Quick-Start (.mp4)</span>
+                        </div>
+                        <div class="media-frame">
+                            <video controls preload="metadata" poster="image/PIXEL.gif">
+                                <source src="video/selfora-tour.mp4" type="video/mp4">
+                                Your browser does not support HTML5 video.
+                            </video>
+                        </div>
+                    </div>
+
+                    <!-- 2. Iframe Embedded Video -->
+                    <div class="video-module">
+                        <div class="video-module-label">
+                            <strong>Part 2: Study Workflow &amp; Streak System</strong>
+                            <span>Full Guide (Embed)</span>
+                        </div>
+                        <div class="media-frame">
+                            <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ"
+                                title="Selfora System Full Onboarding Guide"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- First-Time User Experience & Contact Form -->
+                <div class="experience-form-wrapper" id="experienceFormBox">
+                    <div class="experience-form-header">
+                        <h3>Share Your First-Time Experience</h3>
+                        <p>Finished the guide or have a question? Tell us how your first session feels so we can improve
+                            Selfora.</p>
+                    </div>
+
+                    <form class="selfora-contact-form" id="onboardingFeedbackForm">
+                        <div class="form-row-two">
+                            <div class="form-group">
+                                <label for="userName">Your Name or Handle</label>
+                                <input type="text" id="userName" name="userName" placeholder="e.g., RyAn" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="userEmail">Email Address</label>
+                                <input type="email" id="userEmail" name="userEmail" placeholder="you@example.com"
+                                    required>
+                            </div>
+                        </div>
+
+                        <div class="form-row-two">
+                            <div class="form-group">
+                                <label for="deviceType">Device You're Using</label>
+                                <select id="deviceType" name="deviceType" required>
+                                    <option value="" disabled selected>Select your device...</option>
+                                    <option value="desktop">Desktop / Laptop</option>
+                                    <option value="tablet">iPad / Tablet</option>
+                                    <option value="mobile">Mobile Phone</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="favoriteFeature">Feature You're Most Excited For</label>
+                                <select id="favoriteFeature" name="favoriteFeature" required>
+                                    <option value="" disabled selected>Choose a feature...</option>
+                                    <option value="habits">Daily Habits &amp; Streaks</option>
+                                    <option value="goals">Goal Progress Bars</option>
+                                    <option value="focus">Todays Focus Timer</option>
+                                    <option value="community">Community Feed</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>How clear was the onboarding walkthrough?</label>
+                            <div class="clarity-pills">
+                                <label class="clarity-pill">
+                                    <input type="radio" name="clarity" value="crystal-clear" checked>
+                                    <span>Crystal clear!</span>
+                                </label>
+                                <label class="clarity-pill">
+                                    <input type="radio" name="clarity" value="mostly-clear">
+                                    <span>Mostly clear</span>
+                                </label>
+                                <label class="clarity-pill">
+                                    <input type="radio" name="clarity" value="need-help">
+                                    <span>Need a quick tip</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="userExperience">Your First Impressions or Questions</label>
+                            <textarea id="userExperience" name="userExperience" rows="3"
+                                placeholder="What felt intuitive, or what would make your daily study routine smoother?"
+                                required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-primary">Submit Experience &amp; Feedback</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- 4D. Community Feed Activity Post Card -->
+            <article class="card post-card" id="community">
+                <section>
+                    <h2>Community Feed</h2>
+
+                    <article>
+                        <h3>
+                            <img src="image/user2.jpg" alt="Profile Icon" width="35" height="35" />
+                            Mr. Nobody <small>(2h ago)</small>
+                        </h3>
+                        <p>
+                            Finally finished my first Java console project! It's just a simple calculator,
+                            but it feels so rewarding. Consistent practice really works! I started with basic
+                            user input and conditional statements, and seeing it run without errors after
+                            debugging my loops made all the late-night study sessions worth it. Next goal is
+                            adding error handling for invalid inputs!
+                        </p>
+                        <p><em>#Java #FirstProject #Progress</em></p>
+                    </article>
+                </section>
+            </article>
+        </main>
+
+        <!-- SECTION 5: MOBILE SWIPE-UP DRAWER WRAPPER (CSS Section 5) -->
+        <div class="widgets-pager-page" id="widgetsPage">
+            <!-- Native Drag Handle for Swiping Down to Close -->
+            <div class="drawer-handle-area" id="drawerHandle">
+                <span class="drawer-pill"></span>
+                <div class="drawer-title-row">
+                    <h2><strong>Productivity Hub</strong></h2>
+                    <button type="button" class="drawer-close-btn" id="closeDrawerBtn"
+                        aria-label="Close drawer">X</button>
+                </div>
+            </div>
+
+            <!-- SECTION 6: FAR-RIGHT SIDEBAR — GOALS & DAILY HABITS (CSS Section 6) -->
+            <aside class="sidebar-trending">
+                <!-- 6A. Goal Progress Bars Widget -->
+                <section class="card widget-card zone-6-goals" id="goals">
+                    <div class="card-header">
+                        <h3><img src="image/goal.gif" alt="Target Icon" class="focus-header-icon">Goal</h3>
+                        <a href="javascript:void(0);" class="view-link" onclick="move()">Animate</a>
+                    </div>
+
+                    <ul class="goals-list">
+                        <li class="goal-item">
+                            <div class="goal-icon-box blue"><span>☑</span></div>
+                            <div class="goal-content">
+                                <div class="goal-meta">
+                                    <span class="goal-title">Java Fundamentals</span>
+                                    <span class="goal-percent">78%</span>
+                                </div>
+                                <div class="goal-progress-bar" id="myProgress">
+                                    <div class="goal-progress-fill blue" id="myBar1" data-target="78"
+                                        style="width: 78%;">78%</div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="goal-item">
+                            <div class="goal-icon-box purple"><span>☑</span></div>
+                            <div class="goal-content">
+                                <div class="goal-meta">
+                                    <span class="goal-title">Calculus</span>
+                                    <span class="goal-percent">61%</span>
+                                </div>
+                                <div class="goal-progress-bar">
+                                    <div class="goal-progress-fill purple" id="myBar2" data-target="61"
+                                        style="width: 61%;">61%</div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="goal-item">
+                            <div class="goal-icon-box green"><span>☑</span></div>
+                            <div class="goal-content">
+                                <div class="goal-meta">
+                                    <span class="goal-title">Discrete Mathematics</span>
+                                    <span class="goal-percent">70%</span>
+                                </div>
+                                <div class="goal-progress-bar">
+                                    <div class="goal-progress-fill green" id="myBar3" data-target="70"
+                                        style="width: 70%;">70%</div>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </section>
+
+                <!-- 6B. Daily Habits Checklist Widget -->
+                <section class="card widget-card zone-8-habits" id="daily-tracker">
+                    <div class="card-header">
+                        <h3><img src="image/calendar habit.gif" alt="Fire Icon" class="focus-header-icon">Daily Habits
+                        </h3>
+                        <a href="#" class="view-link">View all</a>
+                    </div>
+
+                    <ul class="habit-list">
+                        <li class="habit-item">
+                            <input type="checkbox" id="h1" checked />
+                            <label for="h1">
+                                <span class="custom-check">✓</span>
+                                <span class="habit-text">[icn] Study for 1 hour</span>
+                            </label>
+                        </li>
+                        <li class="habit-item">
+                            <input type="checkbox" id="h2" checked />
+                            <label for="h2">
+                                <span class="custom-check">✓</span>
+                                <span class="habit-text">[icn] Review Calculus</span>
+                            </label>
+                        </li>
+                        <li class="habit-item">
+                            <input type="checkbox" id="h3" checked />
+                            <label for="h3">
+                                <span class="custom-check">✓</span>
+                                <span class="habit-text">[icn] Read 20 pages</span>
+                            </label>
+                        </li>
+                        <li class="habit-item">
+                            <input type="checkbox" id="h4" />
+                            <label for="h4">
+                                <span class="custom-check">✓</span>
+                                <span class="habit-text">[icn] Exercise</span>
+                            </label>
+                        </li>
+                        <li class="habit-item">
+                            <input type="checkbox" id="h5" />
+                            <label for="h5">
+                                <span class="custom-check">✓</span>
+                                <span class="habit-text">[icn] Journal</span>
+                            </label>
+                        </li>
+                    </ul>
+
+                    <div class="habit-footer">
+                        <span class="completion-count">3 / 5 completed</span>
+                        <span class="streak-count">[icn] 8-day streak</span>
+                    </div>
+                </section>
+            </aside>
+
+            <!-- SECTION 7: INNER RIGHT SIDEBAR — FOCUS & QUOTE CARD (CSS Section 7) -->
+            <aside class="sidebar-widgets">
+                <!-- 7A. Today's Focus Widget -->
+                <section class="card widget-card zone-7-focus" id="focus">
+                    <div class="card-header">
+                        <h3><img src="image/goal.gif" alt="Goal Icon" class="focus-header-icon">Todays Focus</h3>
+                        <a href="#" class="view-link">View All</a>
+                    </div>
+                    <div class="subject-title">Programming</div>
+                    <div class="progress-bar-container">
+                        <div class="progress-fill" style="width: 75%;"></div>
+                    </div>
+                    <button class="btn-primary">Continue Learning?</button>
+
+                    <div class="stats-row">
+                        <div class="stat-box">
+                            <div class="stat-label-group">
+                                <span class="stat-icon"><img src="image/habit.gif" alt="Streak Icon" width="20px"
+                                        height="20px"></span>
+                                <span class="stat-title">Study Streak</span>
+                            </div>
+                            <strong class="stat-value">20 Days</strong>
+                            <small class="stat-sub">Best: 18</small>
+                        </div>
+
+                        <div class="stat-box">
+                            <div class="stat-label-group">
+                                <span class="stat-icon"><img src="image/progress.gif" alt="Progress Icon" width="20px"
+                                        height="20px"></span>
+                                <span class="stat-title">Total Progress</span>
+                            </div>
+                            <strong class="stat-value">70%</strong>
+                        </div>
+
+                        <div class="stat-box">
+                            <div class="stat-label-group">
+                                <span class="stat-icon"><img src="image/heart.gif" alt="Heart Icon" width="20px"
+                                        height="20px"></span>
+                                <span class="stat-title">Health</span>
+                            </div>
+                            <strong class="stat-value">82<small>/100</small></strong>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 7B. Quotes Of The Day Widget -->
+                <section class="card widget-card quote-card">
+                    <div class="card-header">
+                        <h3><span class="quote-header-icon">[icn]</span> Quotes Of The Day!</h3>
+                    </div>
+
+                    <div class="quote-banner-wrapper">
+                        <img src="image/motivation.gif" alt="Quote Background GIF" class="quote-gif-bg">
+                        <div class="quote-overlay"></div>
+                        <div class="quote-content-layer">
+                            <p class="quote-text">"Success is the product of your daily habits."</p>
+                            <span class="quote-author">- Atomic Habit</span>
+                        </div>
+                    </div>
+                </section>
+            </aside>
+        </div>
+    </div>
+
+    <!-- =======================================================================
+         SECTION 8: MOBILE BOTTOM DOCK TRIGGER (CSS Section 8)
+         ======================================================================= -->
+    <div class="widgets-dock-trigger" id="openDrawerTrigger">
+        <span class="drawer-pill"></span>
+        <span>⬆ Swipe up or tap for Goals, Habits &amp; Focus</span>
+    </div>
+
+    <!-- =======================================================================
+         JAVASCRIPT CONTROLLERS
+         ======================================================================= -->
+    <script>
+        //Responsive Sidebar Topnav Menu Function
+        function myFunction() {
+            var x = document.getElementById("mobileNav");
+            if (x.className === "sidebar-left") {
+                x.className += " responsive";
+            } else {
+                x.className = "sidebar-left";
+            }
+        }
+        // Progress Bars with Labels
+        var i = 0;
+        function move() {
+            if (i == 0) {
+                i = 1;
+                var bars = [
+                    { elem: document.getElementById("myBar1"), target: 78 },
+                    { elem: document.getElementById("myBar2"), target: 61 },
+                    { elem: document.getElementById("myBar3"), target: 70 }
+                ];
+                var width = 10;
+                var id = setInterval(frame, 15);
+                function frame() {
+                    if (width >= 78) {
+                        clearInterval(id);
+                        i = 0;
+                    } else {
+                        width++;
+                        bars.forEach(function (bar) {
+                            if (width <= bar.target) {
+                                bar.elem.style.width = width + "%";
+                                bar.elem.innerHTML = width + "%";
+                            }
+                        });
+                    }
+                }
+            }
+        }
+        /* =========================================================
+           CHALLENGE #11 - HOW-TO #5: TO DO LIST (DAILY HABITS)
+           ========================================================= */
+        var myNodelist = document.querySelectorAll("#myUL li");
+        for (var j = 0; j < myNodelist.length; j++) {
+            var span = document.createElement("SPAN");
+            var txt = document.createTextNode("\u00D7");
+            span.className = "close";
+            span.appendChild(txt);
+            myNodelist[j].appendChild(span);
+        }
+
+        var close = document.getElementsByClassName("close");
+        for (var k = 0; k < close.length; k++) {
+            close[k].onclick = function () {
+                var div = this.parentElement;
+                div.style.display = "none";
+            };
+        }
+
+        var list = document.querySelector("#myUL");
+        if (list) {
+            list.addEventListener("click", function (ev) {
+                if (ev.target.tagName === "LI") {
+                    ev.target.classList.toggle("checked");
+                }
+            }, false);
+        }
+
+        function newElement() {
+            var li = document.createElement("li");
+            var inputValue = document.getElementById("myInput").value;
+            var t = document.createTextNode(inputValue);
+            li.appendChild(t);
+            if (inputValue === "") {
+                alert("You must write something!");
+            } else {
+                document.getElementById("myUL").appendChild(li);
+            }
+            document.getElementById("myInput").value = "";
+
+            var span = document.createElement("SPAN");
+            var txt = document.createTextNode("\u00D7");
+            span.className = "close";
+            span.appendChild(txt);
+            li.appendChild(span);
+
+            for (var m = 0; m < close.length; m++) {
+                close[m].onclick = function () {
+                    var div = this.parentElement;
+                    div.style.display = "none";
+                };
+            }
+        }
+
+        // 2. UPDATED: Close the mobile menu using .responsive (matching myFunction)
+        (function () {
+            var nav = document.getElementById('mobileNav');
+            var btn = document.getElementById('menuBtn');
+            function closeNav() {
+                nav.className = "sidebar-left";
+                btn.setAttribute('aria-expanded', 'false');
+            }
+            function sync() {
+                btn.setAttribute('aria-expanded', nav.classList.contains('responsive'));
+            }
+            btn.addEventListener('click', function () { setTimeout(sync, 0); });
+            nav.addEventListener('click', function (e) {
+                if (e.target.closest('a')) { closeNav(); }
+            });
+            document.addEventListener('click', function (e) {
+                if (!nav.contains(e.target) && !btn.contains(e.target)) { closeNav(); }
+            });
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') { closeNav(); }
+            });
+            window.addEventListener('resize', function () {
+                if (window.innerWidth > 1024) { closeNav(); }
+            });
+        })();
+    </script>
+    <script>
+        (function () {
+            const sheet = document.getElementById('widgetsPage');
+            const trigger = document.getElementById('openDrawerTrigger');
+            const handle = document.getElementById('drawerHandle');
+            const closeBtn = document.getElementById('closeDrawerBtn');
+            if (!sheet || !trigger) return;
+
+            const openSheet = (targetSelector) => {
+                sheet.classList.add('open');
+                document.body.style.overflow = 'hidden';
+                if (targetSelector) {
+                    const el = sheet.querySelector(targetSelector);
+                    if (el) {
+                        setTimeout(() => {
+                            const handleHeight = handle ? handle.offsetHeight : 0;
+                            sheet.scrollTo({
+                                top: Math.max(0, el.offsetTop - handleHeight - 8),
+                                behavior: 'smooth'
+                            });
+                        }, 160);
+                    }
+                } else {
+                    sheet.scrollTo({ top: 0, behavior: 'auto' });
+                }
+            };
+
+            const closeSheet = () => {
+                sheet.classList.remove('open');
+                document.body.style.overflow = '';
+            };
+
+            trigger.addEventListener('click', () => openSheet());
+            closeBtn?.addEventListener('click', closeSheet);
+
+            // Swipe Up on Bottom Trigger to Open
+            let startY = 0;
+            trigger.addEventListener('touchstart', (e) => { startY = e.touches[0].clientY; }, { passive: true });
+            trigger.addEventListener('touchend', (e) => {
+                if (startY - e.changedTouches[0].clientY > 25) openSheet();
+            }, { passive: true });
+
+            // Swipe Down on Drawer Handle to Close
+            handle?.addEventListener('touchstart', (e) => { startY = e.touches[0].clientY; }, { passive: true });
+            handle?.addEventListener('touchend', (e) => {
+                if (e.changedTouches[0].clientY - startY > 35) closeSheet();
+            }, { passive: true });
+
+            // Close sheet automatically if resized to desktop
+            window.addEventListener('resize', () => {
+                if (window.innerWidth > 1024) closeSheet();
+            });
+
+            // 3. UPDATED: Connect Top Mobile Nav Icons to #home, #learning-hub, #daily-tracker, and #community
+            document.querySelectorAll('.mobile-nav .nav-tab').forEach((tab) => {
+                tab.addEventListener('click', (e) => {
+                    if (window.innerWidth > 1024) return;
+                    const href = tab.getAttribute('href') || '';
+                    if (href === '#home') {
+                        e.preventDefault();
+                        closeSheet();
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    } else if (href === '#daily-tracker' || href === '#goals' || href === '#focus') {
+                        e.preventDefault();
+                        openSheet(href);
+                    } else if (href === '#learning-hub' || href === '#community') {
+                        e.preventDefault();
+                        closeSheet();
+                        const target = document.querySelector(href);
+                        if (target) {
+                            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        }
+                    }
+                });
+            });
+        })();
+
+        // 4. Pure-JS Jump Navigation + Temporary "Not Yet Integrated" Label
+        // 4. Pure-JS Universal Navigation & Feature Preview Notice
+        (function () {
+            const toast = document.createElement('div');
+            toast.setAttribute('role', 'status');
+            toast.setAttribute('aria-live', 'polite');
+            Object.assign(toast.style, {
+                position: 'fixed',
+                top: window.innerWidth <= 1024 ? '104px' : '68px',
+                left: '50%',
+                transform: 'translateX(-50%) translateY(-14px)',
+                backgroundColor: '#1c1e21',
+                color: '#ffffff',
+                borderLeft: '4px solid #1877f2',
+                padding: '10px 18px',
+                borderRadius: '10px',
+                boxShadow: '0 8px 24px rgba(0, 0, 0, 0.22)',
+                fontSize: '13px',
+                fontWeight: '500',
+                zIndex: '2000',
+                opacity: '0',
+                pointerEvents: 'none',
+                transition: 'opacity 0.25s ease, transform 0.25s ease',
+                maxWidth: '90vw',
+                textAlign: 'center'
+            });
+            document.body.appendChild(toast);
+
+            window.addEventListener('resize', () => {
+                toast.style.top = window.innerWidth <= 1024 ? '104px' : '68px';
+            });
+
+            let hideTimer = null;
+            function showFeatureNotice(featureName) {
+                toast.innerHTML = `<strong style="color:#60a5fa;">${featureName}:</strong> This feature has not yet integrated JavaScript for its full functionality.`;
+                toast.style.opacity = '1';
+                toast.style.transform = 'translateX(-50%) translateY(0)';
+
+                clearTimeout(hideTimer);
+                hideTimer = setTimeout(() => {
+                    toast.style.opacity = '0';
+                    toast.style.transform = 'translateX(-50%) translateY(-14px)';
+                }, 3200);
+            }
+
+            // A. Topbar Navigation Tabs (Desktop & Mobile)
+            const allNavTabs = document.querySelectorAll('.topbar-nav-bar .nav-tab');
+            allNavTabs.forEach((tab) => {
+                tab.addEventListener('click', (e) => {
+                    const href = tab.getAttribute('href') || '';
+                    const label = tab.getAttribute('title') || 'Navigation';
+
+                    allNavTabs.forEach((t) => {
+                        t.classList.toggle('active', t.getAttribute('href') === href);
+                    });
+
+                    if (window.innerWidth > 1024) {
+                        const target = document.querySelector(href);
+                        if (target) {
+                            e.preventDefault();
+                            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        }
+                    }
+                    showFeatureNotice(label);
+                });
+            });
+
+            // B. Left Sidebar Menu Items (Tasks, Planner, Study Room, Library, Progress, Settings)
+            document.querySelectorAll('.sidebar-left .menu-item').forEach((item) => {
+                item.addEventListener('click', (e) => {
+                    const href = item.getAttribute('href') || '';
+                    const label = item.textContent.trim() || 'Menu Item';
+                    const target = href.startsWith('#') ? document.querySelector(href) : null;
+
+                    e.preventDefault();
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                    showFeatureNotice(label);
+                });
+            });
+
+            // C. Topbar Utilities (Messages, Notifications, Profile) & Search Input
+            document.querySelectorAll('.topbar-right .icon-btn, .topbar-right .user-avatar-btn').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    showFeatureNotice(btn.getAttribute('title') || 'Utility');
+                });
+            });
+
+            const searchInput = document.querySelector('.topbar-search input');
+            if (searchInput) {
+                searchInput.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        showFeatureNotice('Global Search');
+                    }
+                });
+            }
+
+            // D. Feed Post Actions, Focus "Continue Learning?", and "View All" Links
+            document.querySelectorAll('.post-actions .action-btn, .zone-7-focus .btn-primary, .widget-card .view-link').forEach((el) => {
+                // Keep the working Goal "Animate" button untouched
+                if (el.getAttribute('onclick')?.includes('move()')) return;
+
+                el.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const cardTitle = el.closest('.widget-card')?.querySelector('h3')?.textContent.trim();
+                    const btnText = el.textContent.trim();
+                    const label = btnText.toLowerCase() === 'view all' && cardTitle
+                        ? `${cardTitle} (${btnText})`
+                        : btnText;
+                    showFeatureNotice(label);
+                });
+            });
+
+            // E. Onboarding Experience & Feedback Form
+            const feedbackForm = document.getElementById('onboardingFeedbackForm');
+            if (feedbackForm) {
+                feedbackForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    showFeatureNotice('Experience & Feedback Form');
+                });
+            }
+        })();
+    </script>
+</body>
+
+</html>
